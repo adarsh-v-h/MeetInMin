@@ -1,10 +1,8 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
-import os
+from app.core.config import settings
 
-# For development, we will use a local SQLite database to get moving quickly.
-# We will swap this out for PostgreSQL via environment variables later.
-SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./meetinmin.db")
+SQLALCHEMY_DATABASE_URL = settings.DATABASE_URL
 
 # connect_args={"check_same_thread": False} is needed only for SQLite
 engine = create_engine(
